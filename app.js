@@ -3,7 +3,7 @@
    → version couleur + version lecture + illustrations → Google Drive. */
 'use strict';
 
-const VERSION = '1.8.0';
+const VERSION = '1.8.1';
 const CFG = window.SCAN_CONFIG || {};
 const $ = (s) => document.querySelector(s);
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -620,7 +620,9 @@ async function pumpOcr() {
 /* ---------- Google Drive ---------- */
 // appli Android (Capacitor) ou page web
 const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-const NativePlugins = NATIVE ? { Browser: Capacitor.registerPlugin('Browser'), App: Capacitor.registerPlugin('App') } : {};
+let NativePlugins = {};
+try { if (NATIVE) NativePlugins = { Browser: Capacitor.registerPlugin('Browser'), App: Capacitor.registerPlugin('App') }; }
+catch (e) { console.error('plugins', e); }
 const OAUTH_RELAY = 'https://cheresloques.github.io/scan-livrets/oauth.html';
 const Drive = {
   scope: 'https://www.googleapis.com/auth/drive',

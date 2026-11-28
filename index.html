@@ -184,6 +184,10 @@
 
 <div id="backdrop" hidden></div>
 
+<script>/* erreur de démarrage : l'afficher au lieu de rester figé */
+window.addEventListener('error', function (e) { var h = document.getElementById('hint'); if (h && /Démarrage/.test(h.textContent)) h.textContent = 'Erreur : ' + (e.message || e); });</script>
+<script>/* appli Android : runtime Capacitor (absent de la version web) */
+if (window.androidBridge) document.write('<script src="capacitor.js"><\/script>');</script>
 <script src="config.js"></script>
 <script src="vision-core.js"></script>
 <script src="app.js"></script>

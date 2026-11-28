@@ -5,4 +5,6 @@ const files = ['index.html', 'styles.css', 'config.js', 'app.js', 'vision-core.j
 rmSync('www', { recursive: true, force: true });
 mkdirSync('www');
 for (const f of files) cpSync(f, 'www/' + f, { recursive: true });
+// runtime Capacitor (registerPlugin…), chargé par index.html dans l'appli Android seulement
+cpSync('node_modules/@capacitor/core/dist/capacitor.js', 'www/capacitor.js');
 console.log('www/ prêt');
